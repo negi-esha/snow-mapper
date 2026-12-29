@@ -9,4 +9,14 @@ Snow and cloud look similar in satellite images, making it difficult to accurate
 - [ ] Training dataset
 - [ ] U-Net model
 - [ ] Demo app
+## Results (April 2026 test set, against SCL labels)
+| Method | Snow IoU |
+|---|---|
+| NDSI > 0.4 | 0.70 |
+| U-Net | 0.84 |
+
+## Limitations
+- Labels are automatic (SCL), not hand-verified.
+- Thick, smooth cloud can be mistaken for snow.
+- Covers one area and one winter.
 
