@@ -19,4 +19,6 @@ Snow and cloud look similar in satellite images, making it difficult to accurate
 - Labels are automatic (SCL), not hand-verified.
 - Thick, smooth cloud can be mistaken for snow.
 - Covers one area and one winter.
+![Demo](demo.png)
+![Snow trend](trend.png)
 

@@ -69,3 +69,25 @@ right.image(colours[pred], caption="Brown: ground, blue: snow, white: cloud")
 clear = (pred != 2).sum()
 st.metric("Cloud cover", f"{100 * (pred == 2).mean():.1f}%")
 st.metric("Snow in cloud-free area", f"{100 * (pred == 1).sum() / max(clear, 1):.1f}%")
+import matplotlib.pyplot as plt
+import pandas as pd
+
+st.subheader("Snow cover over the winter")
+rows = []
+for d in dates:
+    p = predict(d)[1]
+    cloud = (p == 2).mean()
+    if cloud < 0.5:  # very cloudy days hide too much ground
+        rows.append((pd.to_datetime(d), 100 * (p == 1).sum() / (p != 2).sum(), 100 * cloud))
+
+df = pd.DataFrame(rows, columns=["date", "snow", "cloud"])
+fig, ax = plt.subplots(figsize=(9, 4))
+ax.plot(df["date"], df["snow"], "o-", label="Snow (% of cloud-free area)")
+ax.bar(df["date"], df["cloud"], alpha=0.3, color="gray", label="Cloud (%)")
+ax.set_ylabel("%")
+ax.legend()
+fig.autofmt_xdate()
+fig.savefig("trend.png", dpi=150)
+st.pyplot(fig)
+
+
